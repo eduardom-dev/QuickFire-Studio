@@ -1,0 +1,10 @@
+@baseUrl = http://127.0.0.1:3000
+
+### API overview
+GET {{baseUrl}}/
+
+### Health check
+GET {{baseUrl}}/health
+
+### Unknown route (404)
+GET {{baseUrl}}/missing
