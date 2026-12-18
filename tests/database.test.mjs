@@ -20,7 +20,12 @@ test("create, list, filter, read, replace and delete one temporary question", as
 
   let path;
   try {
-    const created = await request("/questions", "POST", sample);
+    const created = await request("/questions", "POST", {
+      ...sample,
+      question: "  " + sample.question + "  ",
+      category: sample.category.toUpperCase(),
+      difficulty: " Easy ",
+    });
     assert.equal(created.status, 201, JSON.stringify(created.data));
     const id = created.data.id;
     assert.ok(Number.isInteger(id) && id > 0);
@@ -33,6 +38,10 @@ test("create, list, filter, read, replace and delete one temporary question", as
     const filter = "/questions?category=" + category.toUpperCase();
     const matches = await request(filter + "&difficulty=easy");
     assert.deepEqual(matches, { status: 200, data: [created.data] });
+    assert.deepEqual(await request(path), { status: 200, data: created.data });
+
+    const rejected = await request(path, "PUT", { ...sample, correct_answer: "1" });
+    assert.equal(rejected.status, 400);
     assert.deepEqual(await request(path), { status: 200, data: created.data });
 
     const edited = {

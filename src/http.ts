@@ -31,5 +31,19 @@ export const handleError: ErrorRequestHandler = (err, _req, res, _next) => {
     res.status(400).json({ error: "Send valid JSON." });
     return;
   }
+  if (err.status === 413) {
+    res.status(413).json({ error: "Keep the JSON body within 16 KB." });
+    return;
+  }
+  if (err.status === 415) {
+    res.status(415).json({ error: "Use UTF-8 JSON." });
+    return;
+  }
+  if (err.status === 400 || err instanceof URIError) {
+    res.status(400).json({ error: "Check the URL and request body." });
+    return;
+  }
+  // Log a diagnostic code on the server without forwarding database details.
+  console.error("Request failed", err.code ?? "unknown");
   res.status(500).json({ error: "Internal server error." });
 };

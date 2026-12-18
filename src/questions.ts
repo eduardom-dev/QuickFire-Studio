@@ -2,7 +2,7 @@ import { Router } from "express";
 import type { Tables, TablesInsert } from "./database.types.js";
 import { ApiError } from "./http.js";
 import { getSupabase } from "./supabase.js";
-import { parseId, parseQuestion } from "./validation.js";
+import { parseFilters, parseId, parseQuestion } from "./validation.js";
 
 const questions = Router();
 
@@ -12,11 +12,11 @@ function questionOr404(row: Tables<"questions"> | null) {
 }
 
 questions.get("/", async (req, res) => {
-  const { category, difficulty } = req.query;
+  const { category, difficulty } = parseFilters(req.query);
   let query = getSupabase().from("questions").select("*").order("id");
 
-  if (typeof category === "string") query = query.eq("category", category.toLowerCase());
-  if (typeof difficulty === "string") query = query.eq("difficulty", difficulty.toLowerCase());
+  if (category) query = query.eq("category", category);
+  if (difficulty) query = query.eq("difficulty", difficulty);
 
   const { data, error } = await query;
   if (error) throw error;

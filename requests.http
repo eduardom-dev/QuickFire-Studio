@@ -49,3 +49,26 @@ DELETE {{baseUrl}}/questions/{{id}}
 
 ### The deleted question should be missing (404)
 GET {{baseUrl}}/questions/{{id}}
+
+### A repeated answer should fail (400)
+POST {{baseUrl}}/questions
+Content-Type: application/json
+
+{
+  "question": "What is the capital of Peru?",
+  "category": "geography",
+  "difficulty": "easy",
+  "correct_answer": "Lima",
+  "incorrect_answers": ["lima", "Quito", "Bogotá"]
+}
+
+### A partial replacement should fail validation (400)
+PUT {{baseUrl}}/questions/{{id}}
+Content-Type: application/json
+
+{
+  "question": "This is missing four fields."
+}
+
+### A bad filter should fail (400)
+GET {{baseUrl}}/questions?difficulty=extreme
