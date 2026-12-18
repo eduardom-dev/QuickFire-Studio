@@ -8,3 +8,44 @@ GET {{baseUrl}}/health
 
 ### Unknown route (404)
 GET {{baseUrl}}/missing
+
+### List all questions
+GET {{baseUrl}}/questions
+
+### Combine both filters
+GET {{baseUrl}}/questions?category=geography&difficulty=easy
+
+### Run this request before the ones that use its ID
+# @name createQuestion
+POST {{baseUrl}}/questions
+Content-Type: application/json
+
+{
+  "question": "What is the capital of Peru?",
+  "category": "geography",
+  "difficulty": "easy",
+  "correct_answer": "Lima",
+  "incorrect_answers": ["Cusco", "Quito", "Bogotá"]
+}
+
+### Read the question you created
+@id = {{createQuestion.response.body.$.id}}
+GET {{baseUrl}}/questions/{{id}}
+
+### Replace the whole question
+PUT {{baseUrl}}/questions/{{id}}
+Content-Type: application/json
+
+{
+  "question": "Which Peruvian capital borders the Pacific Ocean?",
+  "category": "geography",
+  "difficulty": "medium",
+  "correct_answer": "Lima",
+  "incorrect_answers": ["Cusco", "Quito", "Bogotá"]
+}
+
+### Delete only that question
+DELETE {{baseUrl}}/questions/{{id}}
+
+### The deleted question should be missing (404)
+GET {{baseUrl}}/questions/{{id}}

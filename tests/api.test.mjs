@@ -18,7 +18,7 @@ test("health responds without a database", async () => {
 test("unknown paths return a JSON error", async () => {
   assert.deepEqual(await request("/missing"), {
     status: 404,
-    data: { error: "Route not found." }
+    data: { error: "Route not found." },
   });
 });
 

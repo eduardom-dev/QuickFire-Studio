@@ -3,14 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
-    "dev": "node --watch --import tsx local.ts",
+    "dev": "node --env-file-if-exists=.env --watch --import tsx local.ts",
     "build": "tsc",
-    "start": "node dist/local.js",
-    "test": "npm run build && node --test tests/api.test.mjs"
+    "start": "node --env-file-if-exists=.env dist/local.js",
+    "test": "npm run build && node --test tests/api.test.mjs",
+    "test:db": "npm run build && node --env-file-if-exists=.env --test tests/database.test.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.1",
     "express": "5.2.1"
   },
   "devDependencies": {

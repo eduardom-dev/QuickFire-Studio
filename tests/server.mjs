@@ -10,7 +10,7 @@ export async function startServer() {
     const response = await fetch(base + path, {
       method,
       headers: { "Content-Type": "application/json" },
-      body: typeof body === "string" ? body : JSON.stringify(body)
+      body: typeof body === "string" ? body : JSON.stringify(body),
     });
     return { status: response.status, data: await response.json() };
   }
